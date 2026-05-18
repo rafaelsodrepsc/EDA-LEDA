@@ -89,7 +89,7 @@ b)
     boolean fazAlgo(int n) {
         Collection<Integer> c = new ArrayList<>(n); <--- O(1)
 
-        for (int i = 1; i <= n; i++) {              <--- O(n)
+        for (int i = 1; i <= n; i++) {              <--- O(n) - Executa n vezes
             c.add(i);                               <--- O(1)
         }
         return c.contains(n + 1);                   <--- O(n)

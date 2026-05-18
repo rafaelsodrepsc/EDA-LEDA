@@ -245,11 +245,11 @@ Cada nível possui custo constante O(1).
 
 Quantidade de níveis:
 
-n / 2^k = 1
+n / 2^h = 1
 
-n = 2^k
+n = 2^h
 
-k = log₂(n)
+h = log₂(n)
 
 Soma dos custos:
 
