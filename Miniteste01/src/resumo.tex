@@ -1,0 +1,291 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{verbatim}
+
+\title{Resumo -- Recursão e Complexidade}
+\author{}
+\date{}
+
+\begin{document}
+
+    \maketitle
+
+    \section{O que é Recursão}
+
+    Recursão é uma técnica onde uma função chama ela mesma para resolver um problema menor até atingir um caso base.
+
+    Toda função recursiva deve possuir:
+
+    \begin{itemize}
+        \item Caso Base
+        \item Chamada Recursiva
+        \item Redução do Problema
+    \end{itemize}
+
+    Exemplo geral:
+
+    \[
+        f(n) = f(n-1)
+    \]
+
+    A cada chamada, o problema diminui até atingir o caso base.
+
+    \section{Caso Base}
+
+    O caso base é a condição que encerra a recursão.
+
+    Exemplo:
+
+    \begin{verbatim}
+if (n == 0) return 1;
+    \end{verbatim}
+
+    Sem caso base ocorre recursão infinita.
+
+    \section{Pilha de Recursão}
+
+    Cada chamada recursiva é armazenada na pilha de execução.
+
+    Exemplo do fatorial:
+
+    \[
+        4! = 4 \times 3 \times 2 \times 1
+    \]
+
+    Fluxo:
+
+    \[
+        f(4) \rightarrow f(3) \rightarrow f(2) \rightarrow f(1) \rightarrow f(0)
+    \]
+
+    Depois os retornos são resolvidos de trás para frente.
+
+    \section{Tipos de Recursão}
+
+    \subsection{Recursão Linear}
+
+    A função faz apenas uma chamada recursiva por execução.
+
+    Exemplo:
+
+    \[
+        T(n) = T(n-1) + 1
+    \]
+
+    Complexidade geralmente:
+
+    \[
+        O(n)
+    \]
+
+    Exemplos:
+    \begin{itemize}
+        \item Soma de vetor
+        \item Fatorial
+        \item Maior elemento
+    \end{itemize}
+
+    \subsection{Recursão Logarítmica}
+
+    O problema é dividido pela metade a cada chamada.
+
+    Exemplo:
+
+    \[
+        T(n) = T(n/2) + 1
+    \]
+
+    Complexidade:
+
+    \[
+        O(\log n)
+    \]
+
+    Exemplo:
+    \begin{itemize}
+        \item Busca Binária
+    \end{itemize}
+
+
+    \section{Relação de Recorrência}
+
+    A recorrência descreve matematicamente o comportamento da recursão.
+
+    Exemplos:
+
+    \[
+        T(n) = T(n-1) + 1
+    \]
+
+    \[
+        T(n) = T(n/2) + 1
+    \]
+
+    \section{Complexidade de Tempo}
+
+    Representa quantas operações o algoritmo executa conforme o tamanho da entrada aumenta.
+
+    Principais complexidades:
+
+    \begin{itemize}
+        \item $O(1)$ -- constante
+        \item $O(\log n)$ -- logarítmica
+        \item $O(n)$ -- linear
+        \item $O(n \log n)$ -- linear-logarítmica
+        \item $O(n^2)$ -- quadrática
+        \item $O(2^n)$ -- exponencial
+    \end{itemize}
+
+    \section{Complexidade de Espaço}
+
+    Funções recursivas utilizam memória na pilha de execução.
+
+    Exemplo:
+
+    \[
+        T(n) = T(n-1)
+    \]
+
+    Utiliza $O(n)$ de memória devido às chamadas armazenadas.
+
+    \section{Método Mestre}
+
+    O Método Mestre é utilizado para resolver recorrências no formato:
+
+    \[
+        T(n) = aT(n/b) + f(n)
+    \]
+
+    Onde:
+
+    \begin{itemize}
+        \item $a$ = número de subproblemas
+        \item $b$ = fator de divisão
+        \item $f(n)$ = custo fora da recursão
+    \end{itemize}
+
+    \subsection{Caso 1}
+
+    \[
+        f(n) < n^{\log_b a}
+    \]
+
+    Resultado:
+
+    \[
+        T(n) = \Theta(n^{\log_b a})
+    \]
+
+    \subsection{Caso 2}
+
+    \[
+        f(n) = \Theta(n^{\log_b a})
+    \]
+
+    Resultado:
+
+    \[
+        T(n) = \Theta(n^{\log_b a}\log n)
+    \]
+
+    \subsection{Caso 3}
+
+    \[
+        f(n) > n^{\log_b a}
+    \]
+
+    Resultado:
+
+    \[
+        T(n) = \Theta(f(n))
+    \]
+
+    \section{Busca Binária}
+
+    A busca binária funciona apenas em vetores ordenados.
+
+    A cada passo:
+
+    \begin{itemize}
+        \item Verifica o elemento do meio
+        \item Descarta metade do vetor
+    \end{itemize}
+
+    Recorrência:
+
+    \[
+        T(n) = T(n/2) + 1
+    \]
+
+    Complexidade:
+
+    \[
+        O(\log n)
+    \]
+
+    \section{Fatorial}
+
+    Definição:
+
+    \[
+        n! = n \times (n-1)!
+    \]
+
+    Caso base:
+
+    \[
+        0! = 1
+    \]
+
+    Recorrência:
+
+    \[
+        T(n) = T(n-1) + 1
+    \]
+
+    Complexidade:
+
+    \[
+        O(n)
+    \]
+
+    \section{Potência Recursiva}
+
+    Definição:
+
+    \[
+        a^n = a \times a^{n-1}
+    \]
+
+    Caso base:
+
+    \[
+        a^0 = 1
+    \]
+
+    Complexidade linear: $O(n)$
+
+    Versão otimizada:
+
+    \[
+        T(n) = T(n/2) + 1
+    \]
+
+    Complexidade: $O(\log n)$
+
+    \section{Observações Importantes}
+
+    \begin{itemize}
+        \item Toda recursão precisa de caso base
+        \item A recursão deve reduzir o problema
+        \item Recursão linear normalmente gera $O(n)$
+        \item Divisão por 2 normalmente gera $O(\log n)$
+        \item Muitas chamadas recursivas podem gerar complexidade exponencial
+    \end{itemize}
+
+\end{document}

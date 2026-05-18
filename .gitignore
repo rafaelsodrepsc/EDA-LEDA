@@ -1,0 +1,17 @@
+# IDEs
+.idea/
+*.iml
+
+# PDFs e livros
+*.pdf
+
+# Arquivos pessoais / sistema
+*.xlsx
+*.csv
+*.docx
+*.lnk
+*.bat
+desktop.ini
+
+# Pastas que não pertencem ao projeto
+../
