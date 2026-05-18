@@ -372,6 +372,6 @@ RESULTADO:
 O(n)
  */
 
-void main() {
+public class Questão2 {}
 
-}
+void main() {}
