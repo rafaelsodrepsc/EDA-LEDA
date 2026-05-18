@@ -9,6 +9,7 @@ COMPLEXIDADE:
 
 Não é possível aplicar o Método Mestre pois
 a recorrência não possui divisão do problema.
+ÁRVORE DE RECURSÃO:
 
 ou
 
@@ -40,6 +41,35 @@ O(n)
 OBS:
 Não é possível aplicar o Método Mestre, pois a recorrência
 não está no formato T(n) = aT(n/b) + f(n).
+
+ÁRVORE DE RECURSÃO:
+
+T(n)
+ ↓
+T(n-1)
+ ↓
+T(n-2)
+ ↓
+...
+ ↓
+T(1)
+
+ANÁLISE:
+
+Cada chamada recursiva gera apenas UMA nova chamada.
+
+Cada nível possui custo constante O(1).
+
+Como o problema é reduzido de 1 em 1,
+existem aproximadamente n níveis.
+
+Soma dos custos:
+
+O(1) + O(1) + ... + O(1)
+
+RESULTADO:
+
+O(n)
 */
 
 public int soma(int[] v, int i) {
@@ -67,6 +97,35 @@ O(n)
 OBS:
 Não é possível aplicar o Método Mestre, pois a recorrência
 não divide o problema em subproblemas menores proporcionais.
+
+
+ÁRVORE DE RECURSÃO -- SOMA RECURSIVA:
+
+T(n)
+ ↓
+T(n-1)
+ ↓
+T(n-2)
+ ↓
+...
+ ↓
+T(1)
+
+ANÁLISE:
+
+Cada chamada soma um elemento do vetor.
+
+Existe apenas UMA chamada recursiva por nível.
+
+Cada nível possui custo constante O(1).
+
+Como existem n níveis:
+
+O(1) * n
+
+RESULTADO:
+
+O(n)
 */
 
 public int fatorial(int n) {
@@ -93,6 +152,35 @@ O(n)
 OBS:
 Não é possível aplicar o Método Mestre, pois a recorrência
 não possui divisão do problema.
+
+ÁRVORE DE RECURSÃO:
+
+T(n)
+ ↓
+T(n-1)
+ ↓
+T(n-2)
+ ↓
+...
+ ↓
+T(1)
+
+ANÁLISE:
+
+Cada chamada recursiva gera apenas UMA nova chamada.
+
+Cada nível possui custo constante O(1).
+
+Como o problema é reduzido de 1 em 1,
+existem aproximadamente n níveis.
+
+Soma dos custos:
+
+O(1) + O(1) + ... + O(1)
+
+RESULTADO:
+
+O(n)
 */
 
 public int buscaBinaria(int[] v, int inicio, int fim, int target) {
@@ -136,6 +224,40 @@ Como f(n) = Θ(1), temos o Caso 2 do Método Mestre.
 
 RESULTADO:
 T(n) = Θ(log n)
+
+ÁRVORE DE RECURSÃO -- BUSCA BINÁRIA:
+
+T(n)
+ ↓
+T(n/2)
+ ↓
+T(n/4)
+ ↓
+T(n/8)
+ ↓
+...
+
+ANÁLISE:
+
+A cada chamada recursiva o problema é dividido pela metade.
+
+Cada nível possui custo constante O(1).
+
+Quantidade de níveis:
+
+n / 2^k = 1
+
+n = 2^k
+
+k = log₂(n)
+
+Soma dos custos:
+
+O(1) * log(n)
+
+RESULTADO:
+
+O(log n)
 */
 
 public int maior(int[] v, int i){
@@ -167,6 +289,34 @@ O(n)
 OBS:
 Não é possível aplicar o Método Mestre, pois a recorrência
 não possui divisão do problema.
+
+ÁRVORE DE RECURSÃO -- MAIOR ELEMENTO:
+
+T(n)
+ ↓
+T(n-1)
+ ↓
+T(n-2)
+ ↓
+...
+ ↓
+T(1)
+
+ANÁLISE:
+
+Cada chamada verifica um elemento do vetor.
+
+Existe apenas UMA chamada recursiva por nível.
+
+Cada nível possui custo O(1).
+
+Como existem n níveis:
+
+O(1) * n
+
+RESULTADO:
+
+O(n)
 */
 
 public int potencia(int base, int expo){
@@ -194,6 +344,32 @@ O(n)
 OBS:
 Não é possível aplicar o Método Mestre, pois a recorrência
 não possui divisão do problema.
+
+ÁRVORE DE RECURSÃO:
+
+T(n)
+ ↓
+T(n-1)
+ ↓
+T(n-2)
+ ↓
+...
+ ↓
+T(1)
+
+ANÁLISE:
+
+A cada chamada o expoente é decrementado em 1.
+
+Cada nível possui custo constante O(1).
+
+Como existem n níveis:
+
+O(1) * n
+
+RESULTADO:
+
+O(n)
  */
 
 void main() {
