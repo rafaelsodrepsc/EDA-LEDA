@@ -1,0 +1,180 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{verbatim}
+\usepackage{geometry}
+
+\geometry{margin=2.5cm}
+
+\title{Resumo -- Operações Primitivas e Complexidade}
+\author{}
+\date{}
+
+\begin{document}
+
+    \maketitle
+
+    \section{Operações Primitivas}
+
+    Operações primitivas são operações básicas executadas pelo computador com custo constante.
+
+    Cada operação primitiva possui custo:
+
+    \[
+        O(1)
+    \]
+
+    Principais exemplos:
+
+    \subsection{Atribuição}
+
+    \begin{verbatim}
+int x = 0;
+    \end{verbatim}
+
+    \subsection{Comparação}
+
+    \begin{verbatim}
+i < n
+i <= n
+i == n
+    \end{verbatim}
+
+    \subsection{Incremento e Decremento}
+
+    \begin{verbatim}
+i++
+i--
+n + 1
+    \end{verbatim}
+
+    \subsection{Operações Aritméticas}
+
+    \begin{verbatim}
++
+-
+*
+/
+    \end{verbatim}
+
+    \subsection{Acesso a Vetores}
+
+    \begin{verbatim}
+v[i]
+    \end{verbatim}
+
+    \subsection{Chamada de Métodos}
+
+    \begin{verbatim}
+c.add(i)
+c.contains(x)
+    \end{verbatim}
+
+    \section{Análise de Complexidade}
+
+    A análise de complexidade mede o crescimento do custo do algoritmo conforme a entrada aumenta.
+
+    \subsection{Regra Geral}
+
+    Cada operação primitiva possui custo:
+
+    \[
+        O(1)
+    \]
+
+    Estruturas de repetição multiplicam o custo.
+
+    \subsection{For Simples}
+
+    \begin{verbatim}
+for (...) {
+}
+    \end{verbatim}
+
+    Executa aproximadamente:
+
+    \[
+        n
+    \]
+
+    vezes.
+
+    Complexidade:
+
+    \[
+        O(n)
+    \]
+
+    \subsection{For Aninhado}
+
+    \begin{verbatim}
+for (...) {
+    for (...) {
+    }
+}
+    \end{verbatim}
+
+    Complexidade:
+
+    \[
+        O(n^2)
+    \]
+
+    \subsection{For Triplo}
+
+    \begin{verbatim}
+for (...) {
+    for (...) {
+        for (...) {
+        }
+    }
+}
+    \end{verbatim}
+
+    Complexidade:
+
+    \[
+        O(n^3)
+    \]
+
+    \section{Complexidade das Estruturas de Dados}
+
+    \subsection{ArrayList}
+
+    \begin{itemize}
+        \item add() $\rightarrow O(1)$ amortizado
+        \item contains() $\rightarrow O(n)$
+    \end{itemize}
+
+    O método contains() percorre os elementos linearmente.
+
+    \subsection{LinkedList}
+
+    \begin{itemize}
+        \item add() $\rightarrow O(1)$
+        \item contains() $\rightarrow O(n)$
+    \end{itemize}
+
+    \subsection{TreeSet}
+
+    \begin{itemize}
+        \item add() $\rightarrow O(\log n)$
+        \item contains() $\rightarrow O(\log n)$
+    \end{itemize}
+
+    TreeSet utiliza árvores balanceadas.
+
+    \subsection{HashSet}
+
+    \begin{itemize}
+        \item add() $\rightarrow O(1)$ amortizado
+        \item contains() $\rightarrow O(1)$ amortizado
+    \end{itemize}
+
+    HashSet utiliza tabela hash.
+
+\end{document}
